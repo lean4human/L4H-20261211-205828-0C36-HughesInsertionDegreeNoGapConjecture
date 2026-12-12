@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The alphabet can have no symbols, and its word type still contains the empty list. The two language sets may independently contain that list.",
+      "clause": "alphabet-and-languages",
+      "conclusion": "The remainder of the target must hold for each chosen finite alphabet and every ordered pair of languages over it.",
+      "definitions": "Lists of symbols model finite words, and sets of lists model all languages over the chosen alphabet.",
+      "dependencies": "The binders use the Finite class, List and Set. They impose no assumption of regularity or decidable language membership.",
+      "hypotheses": "The finiteness class restricts the alphabet alone. Both languages can be finite or infinite and can be empty.",
+      "nonvacuity": "A binary alphabet is within the universal domain, as are arbitrary infinite languages over that alphabet.",
+      "quantifiers": "The outer universal binders choose a symbol type, a finiteness instance, and two independent sets of finite lists.",
+      "scope_and_credit": "The alphabet and language domains are those in Hughes’s definitions on page two and the arbitrary-language premise on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every factor is a finite list and can be empty. Positivity is enforced by the surrounding attaining-degree tests wherever the relation matters.",
+      "clause": "single-insertion",
+      "conclusion": "A witness produces exactly the specified output word, in the factor order stated in the paper.",
+      "definitions": "The first projection forms the base together with the tail, the second forms the source, and the output alternates first and second factors before the tail.",
+      "dependencies": "The formula is represented by list mapping, flattening and appending, with equality comparing the resulting word.",
+      "hypotheses": "The list of pairs has length equal to the degree. Its source and base concatenations must belong to the respective languages.",
+      "nonvacuity": "For a positive degree and any two source words, ordered factors can use empty padding. An arbitrary output still requires an actual factorization.",
+      "quantifiers": "Each word and degree determine an existence claim over a list of base and source factor pairs and a final base factor.",
+      "scope_and_credit": "The source and base roles and the final base factor follow the single insertion definition in Hughes’s Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty source or base language yields empty insertion languages and an empty shuffle. Empty factors leave allowable positive witnesses intact.",
+      "clause": "shuffle-domain",
+      "conclusion": "A word outside the shuffle cannot witness any attained degree. Every word in the shuffle has a nonempty set of feasible positive degrees.",
+      "definitions": "Membership in the shuffle is equivalent to existence of a positive degree with a successful insertion of the same word.",
+      "dependencies": "The union is encoded through positive insertion witnesses under the local relation, so a named shuffle set is unnecessary.",
+      "hypotheses": "The candidate degree is guarded by positivity before any successful insertion contributes to the spectrum.",
+      "nonvacuity": "When a witness of insertion at degree one exists, its output belongs to the shuffle and has minimum positive degree one.",
+      "quantifiers": "The paper ranges over positive degrees in taking the union. Attainment supplies a witness word and a positive degree at which it is inserted.",
+      "scope_and_credit": "This is the ordinary shuffle union from Hughes’s Section Two, which supplies the domain of the minimum on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree one no smaller positive number must be excluded. An output in the shuffle has a least feasible degree by well ordering.",
+      "clause": "minimum-and-spectrum",
+      "conclusion": "A degree is in the spectrum exactly when an output has that value as its minimum, allowing each degree its own witness.",
+      "definitions": "For that same word, insertion holds at the proposed degree and fails at every smaller positive degree, which characterizes its least positive feasible degree.",
+      "dependencies": "The negative insertion test excludes every admissible source pair and factorization for the same word at the tested smaller degree.",
+      "hypotheses": "Only positive degrees can be attained, and each candidate output must have an insertion at the proposed degree.",
+      "nonvacuity": "The documented binary example has a word whose minimum is three, while every other word has minimum one.",
+      "quantifiers": "The attained degree requires one output word, then quantifies over every natural number that is positive and strictly smaller than the proposed degree.",
+      "scope_and_credit": "The definition matches the minimum insertion degree and its spectrum in Hughes’s Section Eleven on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A spectrum with no elements satisfies the implication vacuously. The case of upper endpoint one asks only for attainment of one itself.",
+      "clause": "no-gap-conclusion",
+      "conclusion": "The conclusion includes the upper endpoint and every positive smaller degree, in the same affirmative implication direction as the conjecture.",
+      "definitions": "Membership in the source spectrum is the local predicate asserting realization as the minimum positive degree of some output.",
+      "dependencies": "The conclusion uses natural number comparison and the local minimum degree predicate, without a finite-language or singleton hypothesis.",
+      "hypotheses": "The premise requires an attained upper endpoint, and the lower endpoint is enforced by the positive bound on q.",
+      "nonvacuity": "The binary example gives an attained upper endpoint of three and a missing intermediate degree of two, so the universal assertion is substantive.",
+      "quantifiers": "The universal degree variables range over natural numbers. The implication starts from attained degree r and tests every positive q at most r.",
+      "scope_and_credit": "This is Hughes’s original Conjecture One on page eight. The later binary counterexample is credited to the Lean4Human import record.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a21769602d0ed51e9f395be31087b0561b2e0f299f2986f0448dcdb391a77dee",
+  "repository": "lean4human/L4H-20261211-205828-0C36-HughesInsertionDegreeNoGapConjecture",
+  "reviewer_operation": "site-review-VjG4y2fdqSEqZXSFUDD76gx-FmvL4AXxSpB9f8ib4jI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the alphabet and the two language domains, the factorization and output of a single insertion, the shuffle domain, realization of the minimum positive degree, and downward closure. These are all components of the affirmative conjecture on page eight. The manuscript’s last paragraph supplies a later counterexample, with its own saved citation.",
+  "source_digest": "469559874822846a20bc0eb8a9d7f0534bb6a76a1306b3c93f3c03264352cf49",
+  "target_id": "proposition"
+}
