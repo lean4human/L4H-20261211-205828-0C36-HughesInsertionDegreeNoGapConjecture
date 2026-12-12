@@ -24,6 +24,30 @@
           "value": "该猜想询问混洗输出词的最小正插入度数是否可能跳过中间值。二字母反例表明，有界插入层级可以先出现相邻两级相等，随后再严格增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The alphabet and either language may be empty, the languages may contain the empty word, and every factor may be empty. Degree zero is excluded, and both ends of the stated positive interval are included.",
+        "correspondence": {
+          "conclusion": "Each realized minimum degree forces realization of every positive degree up to and including it. Distinct degrees may use distinct words.",
+          "correspondence": "The paired list stores each base factor followed by its source factor, with the final base factor separate. Attainment combines positive degree membership with exclusion of every smaller positive degree for the same word.",
+          "definitions": "Section Two gives the alternating factorization for one insertion and takes the shuffle union over all positive degrees. Section Eleven takes the least feasible positive degree for a single output and then collects those minima.",
+          "hypotheses": "The alphabet is finite. The two languages are arbitrary sets of finite words. All factors may be empty, with exactly the stated number of source factors and one additional base factor.",
+          "reviewer": "site-review-VjG4y2fdqSEqZXSFUDD76gx-FmvL4AXxSpB9f8ib4jI",
+          "scope": "The proposition has the affirmative direction of Hughes’s Section Eleven Conjecture One. The binary counterexample in the manuscript is subsequent evidence about this proposition.",
+          "source_statement": "Conjecture One in Section Eleven of Hughes’s fixed first version quantifies over arbitrary languages on a finite alphabet and asserts that their minimum positive insertion degree spectrum is downward closed."
+        },
+        "dependencies": "The local definitions use Mathlib list, set, finite type and natural number notation. The correspondence uses the well ordering of the positive integers. The target imports no TrureTuring result.",
+        "domains": "A finite alphabet indexes lists of symbols. Two arbitrary sets of these lists represent languages, and natural numbers represent degrees with explicit positivity guards.",
+        "evidence": {
+          "audit_sha256": "c6e73f0e77c6952189751237ad61dd9769d1b751f0dcd4a7153bffc647321d66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a21769602d0ed51e9f395be31087b0561b2e0f299f2986f0448dcdb391a77dee"
+        },
+        "nonvacuity": "There are realizable positive degrees, for example degree one when both languages consist of the empty word. In the documented binary example, degree three is realized and degree two is absent.",
+        "preparer": "site-publication-1597b8edb4740d0bd50893b96b51fb7c24bef606",
+        "reviewer": "site-review-VjG4y2fdqSEqZXSFUDD76gx-FmvL4AXxSpB9f8ib4jI",
+        "source_sha256": "469559874822846a20bc0eb8a9d7f0534bb6a76a1306b3c93f3c03264352cf49",
+        "target_digest": "1223db6e2edce670c4c96b8f8f050bb6d21432620f78e1619bd58631f0c46b9a"
+      },
       "source": {
         "authors": [
           "Charles E. Hughes"
@@ -34,7 +58,7 @@
         "revision": "1597b8edb4740d0bd50893b96b51fb7c24bef606",
         "sha256": "469559874822846a20bc0eb8a9d7f0534bb6a76a1306b3c93f3c03264352cf49"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1223db6e2edce670c4c96b8f8f050bb6d21432620f78e1619bd58631f0c46b9a"
     }
   }
